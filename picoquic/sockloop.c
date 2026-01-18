@@ -699,11 +699,7 @@ static int monitor_system_call_duration(packet_loop_system_call_duration_t* sc_d
 }
 
 
-#ifdef _WINDOWS
-    DWORD WINAPI picoquic_packet_loop_v3(LPVOID v_ctx)
-#else
-void* picoquic_packet_loop_v3(void* v_ctx)
-#endif
+picoquic_thread_return_t picoquic_packet_loop_v3(void* v_ctx)
 {
     picoquic_network_thread_ctx_t* thread_ctx = (picoquic_network_thread_ctx_t*)v_ctx;
     picoquic_quic_t* quic = thread_ctx->quic;

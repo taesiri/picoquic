@@ -24,7 +24,7 @@
 
 #include <stdint.h>
 #include <stdarg.h>
-#ifdef _WINDOWS
+#if defined(_WINDOWS) || defined(_WIN32)
 #include <WS2tcpip.h>
 #include <Ws2def.h>
 #include <winsock2.h>
